@@ -228,28 +228,9 @@ body[data-pv] #b-send,body[data-pv] #b-allval,body[data-pv] .gain .val,body[data
   .page{padding-left:20px;padding-right:20px}
   .bar-b{margin:0}
 }
-#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
-#lock[hidden]{display:none}
-body.locked .app{visibility:hidden}
-#lock h2{font-size:20px;text-align:center}
-#lock .sub{font-size:14px;color:var(--mute);margin:0;text-align:center;min-height:20px}
-#lock .sub.bad{color:var(--red)}
-.dots{display:flex;gap:18px}
-.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink)}
-.dots i.on{background:var(--ink)}
-.pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px 22px}
-.pad button{width:72px;height:72px;border-radius:50%;border:0;background:var(--fill);font-size:28px;font-weight:400;font-variant-numeric:tabular-nums}
-.pad button.x{background:transparent;font-size:16px}
-.pad button:disabled{opacity:.35}
-@media (max-height:600px){.pad{grid-template-columns:repeat(3,60px);gap:10px 18px}.pad button{width:60px;height:60px;font-size:24px}#lock{gap:12px}}
 </style>
 </head>
-<body data-v="year" class="locked">
-<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lk-t">
-  <h2 id="lk-t">Entrez votre code</h2>
-  <div class="dots" id="lk-d" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <p class="sub" id="lk-s" role="status" aria-live="polite"></p>
-  <div class="pad" id="lk-p"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" class="x" id="lk-forgot">Oublié ?</button><button type="button">0</button><button type="button" class="x" id="lk-del" aria-label="Effacer le dernier chiffre">⌫</button></div>
+<body data-v="year">
 </div>
 <div class="app">
 
@@ -396,6 +377,9 @@ body.locked .app{visibility:hidden}
     });
     return s;
   }
+  /* Jours envoyés au chef le 19 décembre 2026, en attente de sa réponse : posés, pas encore validés. */
+  var SENT=[[3,30,4,3],[5,10,5,15],[8,2,8,7],[9,13,9,18],[11,10,11,11]], SENTV='envoi-2026-12-19';
+  function sentSel(){var s={}; SENT.forEach(function(r){for(var d=new Date(Y,r[0]-1,r[1]);d<=new Date(Y,r[2]-1,r[3]);d.setDate(d.getDate()+1)){if(selectable(d))s[key(d)]=1;}}); return s;}
   function cleanSel(o){
     var s={};
     if(o&&typeof o==='object')Object.keys(o).forEach(function(k){
@@ -420,6 +404,8 @@ body.locked .app{visibility:hidden}
     d.users=d.users.map(normUser);
     d.cur=Math.min(Math.max(0,d.cur|0),d.users.length-1);
     d.blocked=cleanSel(d.blocked);
+    var done=null; try{done=localStorage.getItem('vac27plan')}catch(e){}
+    if(done!==SENTV){ var u=d.users[d.cur]; u.sel=sentSel(); u.val={}; u.draft=false; try{localStorage.setItem(KEY,JSON.stringify(d)); localStorage.setItem('vac27plan',SENTV);}catch(e){} }
     return d;
   }
   function payload(){return {users:data.users.map(function(u){return {name:u.name,rate:u.rate,off:u.off,weeks:u.weeks,noel:u.noel,sel:u.sel,oth:u.oth,school:u.school,val:u.val,draft:u.draft}}),blocked:data.blocked}}
@@ -684,7 +670,7 @@ body.locked .app{visibility:hidden}
     var nt=$('notice');
     if(n&&P.length>1&&mx>=0&&waits[mx]>=10&&!pvOn){
       var pm=P[mx], pe=mx>0?endOf(P[mx-1]):new Date(Y,0,3), mid=new Date((pe.getTime()+pm.start.getTime())/2), mn=MOIS[Math.min(11,mid.getFullYear()>Y?11:mid.getMonth())];
-      $('notice-t').textContent=waits[mx]+' semaines sans pause avant '+(pm.vac>0?'vos vacances du '+short(pm.firstVac,pm.lastVac):'Noël')+'. Une semaine en '+mn+' couperait cette attente en deux.';
+      $('notice-t').textContent=(waits[mx]+' semaines sans pause avant '+(pm.vac>0?'vos vacances du '+short(pm.firstVac,pm.lastVac):'Noël')+'.').replace(/\.\.$/,'.')+' Une semaine en '+mn+' couperait cette attente en deux.';
       $('notice-b').setAttribute('data-q','Je voudrais une semaine en '+mn+' pour couper ma plus longue attente sans pause. Garde le reste de mon plan autant que possible.');
       nt.hidden=false; $('notice-b').hidden=!HASAI;
     } else nt.hidden=true;
@@ -1187,54 +1173,7 @@ body.locked .app{visibility:hidden}
   data=load(); U=data.users[data.cur]; sel=U.sel;
   try{history.replaceState({v:'v-main',w:'year',d:0},'')}catch(e){}
   setView('year'); render(); connect();
-  /* Verrou : code à 4 chiffres choisi sur l'appareil, gardé seulement haché dans le stockage du navigateur. Verrou léger, contre l'accès par une autre personne au téléphone. */
-  (function(){
-    var PK='vac27pin', step='enter', first='', buf='', fails=0, waitTil=0, hidAt=0, forgotArmed=false;
-    var stored=null; try{stored=localStorage.getItem(PK)}catch(e){}
-    function hash(p){
-      var salt='vac2027:'; 
-      try{ if(crypto&&crypto.subtle)return crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+p)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}); }catch(e){}
-      var h=0, t=salt+p; for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0; return Promise.resolve('s'+h);
-    }
-    function dots(){var d=$('lk-d').children; for(var i=0;i<4;i++)d[i].className=i<buf.length?'on':'';}
-    function say(t,bad){var e=$('lk-s'); e.textContent=t||''; e.className='sub'+(bad?' bad':'');}
-    function title(){$('lk-t').textContent=step==='new'?'Choisissez un code à 4 chiffres':step==='confirm'?'Confirmez le code':'Entrez votre code';}
-    function lock(){ if(!stored)step='new'; else step='enter'; buf=''; first=''; forgotArmed=false; $('lk-forgot').textContent=stored?'Oublié ?':''; $('lk-forgot').disabled=!stored; title(); dots(); say(stored?'':'Il protège vos vacances sur ce téléphone.'); document.body.classList.add('locked'); $('lock').hidden=false; }
-    function unlock(){ document.body.classList.remove('locked'); $('lock').hidden=true; buf=''; dots(); }
-    function done(){
-      var p=buf;
-      if(step==='new'){first=p; buf=''; step='confirm'; title(); dots(); say(''); return;}
-      if(step==='confirm'){
-        if(p!==first){step='new'; first=''; buf=''; title(); dots(); say('Les deux codes ne correspondent pas. Recommencez.',true); return;}
-        hash(p).then(function(h){ try{localStorage.setItem(PK,h)}catch(e){} stored=h; unlock(); toast('Code enregistré sur ce téléphone'); }); return;
-      }
-      hash(p).then(function(h){
-        if(h===stored){fails=0; unlock(); return;}
-        fails++; buf=''; dots();
-        if(fails>=5){waitTil=Date.now()+30000; say('Trop d\'essais. Attendez 30 secondes.',true); setTimeout(function(){if(Date.now()>=waitTil)say('')},30100);}
-        else say('Code incorrect.',true);
-      });
-    }
-    $('lk-p').addEventListener('click',function(e){
-      var b=e.target.closest('button'); if(!b)return;
-      if(b.id==='lk-del'){buf=buf.slice(0,-1); dots(); return;}
-      if(b.id==='lk-forgot'){
-        if(!forgotArmed){forgotArmed=true; b.textContent='Effacer ?'; say('Touchez « Effacer ? » pour supprimer le code et toutes les vacances de ce téléphone.',true); return;}
-        try{localStorage.removeItem(PK); localStorage.removeItem(KEY); localStorage.removeItem(OLD);}catch(x){} location.reload(); return;
-      }
-      if(Date.now()<waitTil||buf.length>=4)return;
-      buf+=b.textContent; dots(); if(buf.length===4)setTimeout(done,120);
-    });
-    document.addEventListener('keydown',function(e){
-      if($('lock').hidden)return;
-      if(/^[0-9]$/.test(e.key)&&buf.length<4&&Date.now()>=waitTil){buf+=e.key; dots(); if(buf.length===4)setTimeout(done,120); e.preventDefault();}
-      else if(e.key==='Backspace'){buf=buf.slice(0,-1); dots(); e.preventDefault();}
-    },true);
-    document.addEventListener('visibilitychange',function(){
-      if(document.hidden)hidAt=Date.now(); else if(stored&&$('lock').hidden&&Date.now()-hidAt>5*60000)lock();
-    });
-    lock();
-  })();
+  try{localStorage.removeItem('vac27pin')}catch(e){}
   if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').then(null,function(){})}catch(e){}}
 })();
 </script>
