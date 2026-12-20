@@ -285,6 +285,9 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 .ri.pr .ic{background:var(--red);color:#fff;width:44px;height:44px;font-size:20px}
 .ri:disabled{opacity:.35}
 #r-prof .ic{background:var(--bg);font-size:15px;font-weight:600}
+/* Plié en portrait : l'iPhone garde sa colonne (heure, batterie) à droite de la page ; nos boutons commencent sous la batterie. */
+@media (max-width:599.98px) and (orientation:portrait){body.rm .rail{padding-top:164px}#r-prev,#r-next{display:none!important}body.rm .rail .rt{gap:0}}
+@media (max-width:599.98px) and (orientation:portrait) and (max-height:640px){body.rm .rail{padding-top:120px}.ri{min-height:48px}.ri .lb{font-size:10px}}
 @media (max-height:520px){#r-prev,#r-next{display:none!important}.ri{min-height:44px}.ri .lb{display:none}.ri .ic{width:36px;height:36px}.ri.pr .ic{width:40px;height:40px}}
 @media (max-width:599.98px){
   .c{height:56px}.c .bar{top:35px}
