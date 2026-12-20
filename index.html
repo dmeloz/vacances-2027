@@ -327,7 +327,8 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 /* Mode colonne iPhone (essai) : la barre passe sous la colonne de l'heure, le contenu reprend sa largeur. */
 html.duowide,html.duowide body{overflow-x:hidden}
 @media (max-width:599.98px) and (orientation:portrait){
-  html.duowide body.rm .rail{width:var(--strip,84px);padding-right:0;padding-top:164px}
+  html.duowide body.rm .rail{width:var(--strip,84px);padding-right:12px;padding-top:164px;align-items:center}
+  html.duowide body.rm .rail .rt,html.duowide body.rm .rail .rb{width:100%}
   html.duowide body.rm .app{padding-right:calc(var(--strip,84px) + 16px)}
   html.duowide body.rm .bar-b{margin-right:calc(-1 * var(--strip,84px) - 16px);padding-right:calc(var(--strip,84px) + 16px)}
   html.duowide body.rm #toast{right:calc(var(--strip,84px) + 8px)}
