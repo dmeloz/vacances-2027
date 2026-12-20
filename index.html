@@ -20,6 +20,8 @@
     var sc=(window.visualViewport&&window.visualViewport.scale)||1, viewW=Math.round(iw*sc), strip=0;
     /* Cas 1 (app sur l'écran d'accueil) : l'iPhone annonce 466 points mais n'en montre que 382 ; la page est rapetissée. */
     if(ios&&ih>iw&&iw-viewW>=50&&iw-viewW<=120){ strip=iw-viewW; W=iw; MODE='shrink'; }
+    /* Même cas si l'iPhone n'annonce pas le rapetissement : 466 points de large, c'est l'écran plié du Duo. */
+    else if(ios&&ih>iw&&iw>=460&&iw<=472&&Math.abs(sw-iw)<=2){ strip=84; W=iw; MODE='shrink'; }
     /* Cas 2 (Safari) : la page reçoit 382 points, l'écran en fait 466. */
     else if(ih>iw&&iw>=360&&iw<=400&&sw-iw>=50&&sw-iw<=120){ strip=sw-iw; W=sw; MODE='narrow'; }
     else if(ios&&ih>iw&&iw>=380&&iw<=384){ strip=84; W=iw+84; MODE='narrow'; }
