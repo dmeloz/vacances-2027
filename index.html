@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Vacances 2027</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -215,7 +215,7 @@ body[data-pv] #b-send,body[data-pv] #b-allval,body[data-pv] .gain .val,body[data
 @media (max-width:599.98px){
   body[data-v="year"] #p-month, body[data-v="month"] #p-year{display:none}
 }
-@media (max-height:440px){h1{font-size:26px}.c{height:44px}.c .bar{top:26px}}
+@media (max-height:440px){h1{font-size:26px}.c{height:46px!important}.c .bar{top:27px!important}}
 @media (min-width:600px){
   .cols{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:start}
   .gut{display:block}
@@ -228,6 +228,71 @@ body[data-pv] #b-send,body[data-pv] #b-allval,body[data-pv] .gain .val,body[data
   .page{padding-left:20px;padding-right:20px}
   .bar-b{margin:0}
 }
+/* Confort app iPhone */
+html{touch-action:manipulation;overscroll-behavior:none}
+body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* Prochaines vacances */
+.next{background:#1f6b3a;color:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.next[hidden]{display:none}
+.next .nk{font-size:13px;font-weight:500;opacity:.88}
+.next .nn{display:flex;align-items:baseline;gap:8px}
+.next .nn b{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.next .nn span{font-size:17px;font-weight:600}
+.next .nt{font-size:15px;font-weight:600}
+.next .ns{font-size:13px;opacity:.88}
+@media (prefers-color-scheme:dark){.next{background:#1d4d2e}}
+/* Bande de l'année */
+.sy{display:flex;flex-direction:column;gap:8px}
+.sy .k,.ylab{font-size:12px;font-weight:600;color:var(--mute);margin:0}
+.strip{display:flex;gap:2px}
+.strip button{flex:1 1 0;min-width:0;border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:44px}
+.strip .sb{position:relative;height:28px;background:var(--fill);border-radius:5px;overflow:hidden}
+.strip .sb i{position:absolute;top:0;bottom:0;background:var(--vac-t);min-width:3px}
+.strip .sb i.ok{background:#1f6b3a}
+.strip .sb i.n{background:#e8a39e}
+.strip .sl{font-size:11px;color:var(--mute);text-align:center;line-height:12px}
+.strip button.on .sb{box-shadow:inset 0 0 0 2px var(--red)}
+.strip button.on .sl{color:var(--red);font-weight:700}
+.strip.sm .sb{height:22px}
+@media (prefers-color-scheme:dark){.strip .sb i.ok{background:#3f9a62}}
+/* À faire */
+.todo{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.todo[hidden]{display:none}
+.todo .tdh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.todo .tdh b{font-size:15px}
+.tag.am{background:var(--cl);color:var(--cl-t);font-size:12px;padding:3px 8px}
+.todo .link{font-weight:600;font-size:14px;align-self:flex-start}
+/* Mois : cases plus grandes et appui long */
+#strip-m{display:none}
+.c.hold{box-shadow:inset 0 0 0 2px var(--red);border-radius:10px;background:color-mix(in srgb,var(--red) 7%,transparent)}
+/* Barre latérale */
+.rail{display:none}
+@media (max-width:599.98px),(orientation:landscape) and (min-width:600px){
+  body.rm .rail{display:flex;position:fixed;top:0;right:0;bottom:0;z-index:20;width:calc(64px + env(safe-area-inset-right));padding:max(12px,env(safe-area-inset-top)) env(safe-area-inset-right) calc(10px + env(safe-area-inset-bottom)) 0;box-sizing:border-box;flex-direction:column;justify-content:space-between;background:var(--fill);overflow-y:auto;overscroll-behavior:contain}
+  body.rm .app{padding-right:calc(76px + env(safe-area-inset-right))}
+  body.rm #bar-in{display:none!important}
+  body.rm .bar-b{margin-right:-76px;padding-right:76px}
+  body.rm #toast{right:84px}
+  body.rm #b-back,body.rm .mt>div{display:none}
+}
+.rail .rt,.rail .rb{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rail .rs{display:block;width:32px;height:1px;background:var(--line);margin:4px 0}
+.ri{border:0;background:transparent;color:var(--ink);width:60px;min-height:52px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}
+.ri[hidden]{display:none}
+.ri .ic{width:40px;height:40px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1}
+.ri .lb{font-size:11px;font-weight:500;line-height:12px;text-align:center}
+.ri.pr .ic{background:var(--red);color:#fff;width:44px;height:44px;font-size:20px}
+.ri:disabled{opacity:.35}
+#r-prof .ic{background:var(--bg);font-size:15px;font-weight:600}
+@media (max-height:520px){#r-prev,#r-next{display:none!important}.ri{min-height:44px}.ri .lb{display:none}.ri .ic{width:36px;height:36px}.ri.pr .ic{width:40px;height:40px}}
+@media (max-width:599.98px){
+  .c{height:56px}.c .bar{top:35px}
+  body[data-v="month"] #strip-m{display:flex}
+  #yblk{order:20}
+  #p-year>div:has(#periods){order:10}
+}
+#p-year{display:flex;flex-direction:column}
 </style>
 </head>
 <body data-v="year">
@@ -238,16 +303,19 @@ body[data-pv] #b-send,body[data-pv] #b-allval,body[data-pv] .gain .val,body[data
     <div class="cols">
       <div class="page" id="p-year">
         <div class="hdr"><h1 class="red">2027</h1><button class="pill" id="b-profil" type="button"></button></div>
+        <div class="next" id="next" hidden><span class="nk" id="next-k">Prochaines vacances</span><div class="nn"><b id="next-n"></b><span id="next-u"></span></div><span class="nt" id="next-t"></span><span class="ns" id="next-s"></span></div>
         <div class="stats" aria-live="polite">
-          <div id="s-pos"><span>Jours posés</span><b><span id="cnt" style="font-size:inherit;color:inherit">0</span><small id="bud"> / 30</small></b></div>
+          <div id="s-pos"><span>Posés</span><b><span id="cnt" style="font-size:inherit;color:inherit">0</span><small id="bud"> / 30</small></b></div>
+          <div><span>Validés</span><b id="nval">0</b></div>
           <div><span>Jours libres</span><b id="lib">0</b></div>
-          <div><span>Rendement</span><b id="rend">–</b></div>
         </div>
+        <div class="sy"><span class="k">L'année d'un coup d'œil · touchez un mois</span><div class="strip" id="strip-y" role="group" aria-label="Mois de l'année"></div></div>
+        <div class="note todo" id="todo" hidden><div class="tdh"><b id="todo-h"></b><span class="tag am">à faire</span></div><span id="todo-t"></span><button class="link" type="button" id="todo-b"></button></div>
         <p class="note bad" id="sync" role="status" hidden></p>
         <div class="note" id="notice" hidden><span class="k">Le conseiller a remarqué</span><span id="notice-t"></span><button class="link n" type="button" id="notice-b">Voir cette idée ›</button></div>
         <p class="note" id="draft" hidden>Proposition, à ajuster. Touchez un mois pour la modifier.</p>
-        <div class="year" id="year"></div>
-        <div class="leg"><span><i class="v"></i>Vacances</span><span><i class="ok"></i>Validé</span><span><i class="c"></i>Fermé (férié, Noël)</span><span><s>7</s>Dimanche, fermé</span><span id="leg-b" hidden><i class="b"></i>Bloqué</span></div>
+        <div class="yblk" id="yblk"><p class="sec ylab">Les 12 mois</p><div class="year" id="year"></div>
+        <div class="leg"><span><i class="v"></i>Vacances</span><span><i class="ok"></i>Validé</span><span><i class="c"></i>Fermé (férié, Noël)</span><span><s>7</s>Dimanche, fermé</span><span id="leg-b" hidden><i class="b"></i>Bloqué</span></div></div>
         <div>
           <div class="sech"><p class="sec">Périodes</p><button class="pill" id="b-allval" type="button" hidden>Tout valider</button></div>
           <div class="th"><span>Dates</span><span>Posés</span><span>Libres</span><span>Rendement</span></div>
@@ -260,6 +328,7 @@ body[data-pv] #b-send,body[data-pv] #b-allval,body[data-pv] .gain .val,body[data
       <div class="gut" aria-hidden="true"></div>
       <div class="page" id="p-month">
         <button class="link" id="b-back" type="button">‹ 2027</button>
+        <div class="strip sm" id="strip-m" role="group" aria-label="Changer de mois"></div>
         <div class="mt" id="mt"><h1 id="m-title">Mars</h1><div><button class="ghost" type="button" data-go="-1" aria-label="Mois précédent">‹</button><button class="ghost" type="button" data-go="1" aria-label="Mois suivant">›</button></div></div>
         <div class="modeb" id="modeb" hidden><span id="mode-t"></span><button class="pill" type="button" id="b-mode-end">Terminer</button></div>
         <div><div class="wh"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span><s>D</s></span></div><div class="grid" id="grid"></div></div>
@@ -269,6 +338,23 @@ body[data-pv] #b-send,body[data-pv] #b-allval,body[data-pv] .gain .val,body[data
         <div class="leg" id="mleg"></div>
       </div>
     </div>
+    <nav class="rail" id="rail" aria-label="Actions">
+      <div class="rt">
+        <button type="button" class="ri" id="r-prof"><span class="ic" id="r-prof-i">M</span><span class="lb">Profil</span></button>
+        <button type="button" class="ri" id="r-year"><span class="ic">‹</span><span class="lb">Année</span></button>
+        <i class="rs"></i>
+        <button type="button" class="ri pr" id="r-opt"><span class="ic">✦</span><span class="lb">Optimal</span></button>
+        <button type="button" class="ri pr" id="r-val"><span class="ic">✓</span><span class="lb">Valider</span></button>
+        <button type="button" class="ri" id="r-plus"><span class="ic">+</span><span class="lb">Marquer</span></button>
+        <button type="button" class="ri" id="r-prev"><span class="ic">‹</span><span class="lb">Mois préc.</span></button>
+        <button type="button" class="ri" id="r-next"><span class="ic">›</span><span class="lb">Mois suiv.</span></button>
+      </div>
+      <div class="rb">
+        <button type="button" class="ri" id="r-opt2"><span class="ic">✦</span><span class="lb">Optimal</span></button>
+        <button type="button" class="ri" id="r-undo"><span class="ic">↶</span><span class="lb">Annuler</span></button>
+        <button type="button" class="ri" id="r-send"><span class="ic">➤</span><span class="lb">Chef</span></button>
+      </div>
+    </nav>
     <div class="bar-b" style="position:sticky">
       <div id="toast" role="status"></div>
       <div class="bar-in" id="bar-in"><button class="link n" id="b-undo" type="button">Annuler</button><button class="adv" id="b-adv" type="button">Demandez au conseiller…</button><button class="ghost" id="b-plus" type="button" aria-label="Marquer des jours">+</button></div>
@@ -621,7 +707,7 @@ body[data-pv] #b-send,body[data-pv] #b-allval,body[data-pv] .gain .val,body[data
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&curV!=='v-main')goBack(); });
   function askLabel(){ if(!HASAI){$('b-adv').textContent='Plan optimal';return;} $('b-adv').textContent=(view==='month'&&!isWide()&&open>=0)?'Demandez sur '+MOIS[open]+'…':'Demandez au conseiller…';}
-  function setView(v){view=v; document.body.setAttribute('data-v',v); askLabel();}
+  function setView(v){view=v; document.body.setAttribute('data-v',v); askLabel(); try{if(P)railView()}catch(e){}}
   function ratio(a,b){return b?'×'+(a/b).toFixed(1).replace('.',','):'–'}
   function short(a,b){
     var ms=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
@@ -649,11 +735,76 @@ body[data-pv] #b-send,body[data-pv] #b-allval,body[data-pv] .gain .val,body[data
   }
   function libres(ps){var t=0; ps.forEach(function(p){if(p.vac>0)t+=p.total}); return t;}
 
+  var MI='JFMAMJJASOND';
+  function stripHTML(selM){
+    var h='';
+    for(var m=0;m<12;m++){
+      var nd=new Date(Y,m+1,0).getDate(), segs='', run=-1, runOk=true;
+      for(var d=1;d<=nd+1;d++){
+        var k=d<=nd?key(new Date(Y,m,d)):'', on=k&&sel[k];
+        if(on&&run<0){run=d;runOk=true;}
+        if(on&&!U.val[k])runOk=false;
+        if(!on&&run>0){segs+='<i'+(runOk&&!pvOn?' class="ok"':'')+' style="left:'+((run-1)/nd*100).toFixed(2)+'%;width:'+((d-run)/nd*100).toFixed(2)+'%"></i>'; run=-1;}
+      }
+      if(m===11&&U.noel)segs+='<i class="n" style="left:'+(24/31*100).toFixed(2)+'%;right:0"></i>';
+      var c=0; for(d=1;d<=nd;d++)if(sel[key(new Date(Y,m,d))])c++;
+      h+='<button type="button" data-m="'+m+'"'+(selM===m?' class="on" aria-current="true"':'')+' aria-label="'+cap(MOIS[m])+', '+pl(c,'jour posé','jours posés')+'"><span class="sb">'+segs+'</span><span class="sl">'+MI[m]+'</span></button>';
+    }
+    return h;
+  }
+  function pName(p){
+    var t='', d;
+    for(d=new Date(p.start);d<=endOf(p);d.setDate(d.getDate()+1)){var f=FERIES[key(d)]; if(f)t+=f+' ';}
+    if(p.toNextYear)return 'Noël';
+    if(/Pâques|Vendredi/.test(t))return 'Pâques';
+    if(/Ascension|Pentecôte/.test(t))return /Ascension/.test(t)&&/Pentecôte/.test(t)?'Ascension et Pentecôte':/Ascension/.test(t)?'Ascension':'Pentecôte';
+    if(/Jeûne/.test(t))return 'Jeûne fédéral';
+    if(/nationale/.test(t))return 'Fête nationale';
+    var m=(p.firstVac||p.start).getMonth(); return m>=5&&m<=7?'Été':cap(MOIS[m]);
+  }
+  function nextView(){
+    var el=$('next'), now=new Date(); now.setHours(0,0,0,0);
+    if(pvOn){el.hidden=true;return;}
+    var pn=null; P.forEach(function(p){ if(!pn&&p.vac>0&&p.lastVac>=now)pn=p; });
+    if(!pn){el.hidden=true;return;}
+    var days=Math.round((pn.firstVac-now)/864e5), st=pState(pn);
+    if(days>0){$('next-k').textContent='Prochaines vacances'; $('next-n').textContent=days; $('next-u').textContent=days>1?'jours':'jour';}
+    else{$('next-k').textContent='En vacances'; var left=Math.round((endOf(pn)-now)/864e5); $('next-n').textContent=left; $('next-u').textContent=left>1?'jours de libre':'jour de libre';}
+    $('next-t').textContent=pName(pn)+' · '+short(pn.firstVac,pn.lastVac)+(st==='ok'?' · ✓ validée':st==='no'?' · à valider':'');
+    $('next-s').textContent='Libre du '+fmt(pn.start)+' au '+(pn.toNextYear?'dim 2 janvier 2028':fmt(endOf(pn)))+', '+pn.total+' jours';
+    el.hidden=false;
+  }
+  var todoM=-1;
+  function todoView(n,B){
+    var el=$('todo'); if(pvOn||!n||n>=B){el.hidden=true;return;}
+    var rest=B-n, sig=Object.keys(sel).sort().join()+'|'+Object.keys(data.blocked).join()+'|'+U.off, best=null;
+    if(drag&&todoView.sig){best=todoView.best;}
+    else if(todoView.sig===sig){best=todoView.best;}
+    else{
+    function tot(ps){var t=0; ps.forEach(function(p){t+=p.total}); return t;}
+    var base=tot(P);
+    for(var i=0;i<365;i++){
+      var d=new Date(Y,0,1+i), k=key(d);
+      if(sel[k]||data.blocked[k]||!selectable(d))continue;
+      var t={}; for(var x in sel)t[x]=1; t[k]=1;
+      var ps=null, g=withPlan(t,function(){ps=periods(); return tot(ps)})-base;
+      if(g>1&&(!best||g>best.g)){var run=0; ps.forEach(function(p){if(d>=p.start&&d<=endOf(p))run=p.total}); best={g:g,d:d,run:run};}
+    }
+    todoView.sig=sig; todoView.best=best;
+    }
+    $('todo-h').textContent=pl(rest,'jour','jours')+' à placer';
+    if(best){
+      todoM=best.d.getMonth();
+      $('todo-t').textContent='Poser le '+fmt(best.d)+' vous donne '+best.g+' jours libres de plus, '+best.run+' d\'affilée.';
+      $('todo-b').textContent='Voir dans '+MOIS[todoM]+' ›'; $('todo-b').hidden=false;
+    } else { todoM=-1; $('todo-t').textContent='Touchez un mois pour les poser.'; $('todo-b').hidden=true; }
+    el.hidden=false;
+  }
   function yearView(){
     var B=budget(), n=Object.keys(sel).length, L=libres(P), h='', m;
     $('b-profil').textContent=U.name+' ›'; $('b-profil').setAttribute('aria-label',U.name+', profil et règles'); $('draft').hidden=!(U.draft&&n); $('leg-b').hidden=!Object.keys(data.blocked).length;
     $('cnt').textContent=n; $('bud').textContent=' / '+B; $('s-pos').className=n>B?'over':'';
-    $('lib').textContent=L; $('rend').textContent=ratio(L,n);
+    $('lib').textContent=L; $('nval').textContent=Object.keys(U.val).length; $('strip-y').innerHTML=stripHTML(-1); $('strip-m').innerHTML=stripHTML(open); nextView(); todoView(n,B);
     for(m=0;m<12;m++){
       var first=new Date(Y,m,1), off=(first.getDay()+6)%7, nd=new Date(Y,m+1,0).getDate(), g='', cnt=0;
       for(var i=0;i<off;i++)g+='<i></i>';
@@ -762,7 +913,20 @@ body[data-pv] #b-send,body[data-pv] #b-allval,body[data-pv] .gain .val,body[data
     if(pv)document.body.setAttribute('data-pv','1'); else document.body.removeAttribute('data-pv');
     if(pv){var ks=sel, kv=U.val; sel=U.sel=pv; U.val={}; try{P=periods(); yearView(); monthView();}finally{sel=U.sel=ks; U.val=kv;}}
     else{P=periods(); yearView(); monthView();}
-    $('bar-pv').hidden=!pv; $('bar-in').hidden=!!pv; $('pvt').textContent=HASAI?'Aperçu du conseil, rien n\'est posé':'Plan optimal en aperçu, rien n\'est posé'; askLabel();
+    railView(); $('bar-pv').hidden=!pv; $('bar-in').hidden=!!pv; $('pvt').textContent=HASAI?'Aperçu du conseil, rien n\'est posé':'Plan optimal en aperçu, rien n\'est posé'; askLabel();
+  }
+  function monthKeys(){var o=[]; P.forEach(function(p){ pKeys(p).forEach(function(k){ if(+k.split('-')[0]===open+1||pKeys(p).some(function(q){return +q.split('-')[0]===open+1}))o.push(k); }); }); return o;}
+  function railView(){
+    var mv=view==='month'&&!isWide(), showM=mv||isWide(), n=Object.keys(sel).length, mk=showM?monthKeys():[], todoV=mk.filter(function(k){return !U.val[k]}).length;
+    document.body.classList.add('rm');
+    $('r-prof').hidden=mv; $('r-year').hidden=!mv;
+    $('r-prof-i').textContent=(U.name||'?').trim().charAt(0).toUpperCase()||'?';
+    $('r-prof').setAttribute('aria-label','Profil de '+U.name);
+    $('r-opt').hidden=showM&&todoV>0; $('r-opt2').hidden=!$('r-opt').hidden;
+    $('r-val').hidden=!(showM&&todoV>0);
+    $('r-prev').hidden=!mv; $('r-next').hidden=!mv;
+    $('r-send').hidden=!n; $('r-undo').disabled=!hist.length;
+    ['r-plus','r-opt','r-opt2','r-val','r-undo','r-send'].forEach(function(id){$(id).disabled=id==='r-undo'?!hist.length:!!pv;});
   }
   function openMonth(m){var was=curV+view; open=m; show('v-main'); setView('month'); render(); if(!isWide()){ if(was!=='v-mainmonth')mark(); try{window.scrollTo(0,0)}catch(e){} }}
   function setBlock(keys,on){keys.forEach(function(k){ if(on){data.blocked[k]=1;data.users.forEach(function(u){delete u.sel[k]; delete u.val[k]});} else delete data.blocked[k]; });}
@@ -787,7 +951,7 @@ body[data-pv] #b-send,body[data-pv] #b-allval,body[data-pv] .gain .val,body[data
     var b=e.target.closest&&e.target.closest('button.c'); if(!b||e.button>0)return;
     pressEnd();
     var k=b.getAttribute('data-k');
-    press={k:k,x:e.clientX,y:e.clientY,t:setTimeout(function(){ if(press&&press.k===k){press.held=true; dayStart(k);} },300)};
+    press={k:k,x:e.clientX,y:e.clientY,t:setTimeout(function(){ if(press&&press.k===k){press.held=true; if(dayStart(k)){var bb=document.querySelector('button.c[data-k="'+k+'"]'); if(bb)bb.classList.add('hold'); var pp=k.split('-'); toast(cap(fmt(new Date(Y,pp[0]-1,pp[1])))+' · glissez pour d\'autres jours');}} },300)};
     try{b.releasePointerCapture(e.pointerId)}catch(x){}
   });
   $('grid').addEventListener('pointermove',function(e){
@@ -819,6 +983,38 @@ body[data-pv] #b-send,body[data-pv] #b-allval,body[data-pv] .gain .val,body[data
     if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy)){open=(open+(dx<0?1:11))%12; render();}
   },{passive:true});
   $('mt').addEventListener('click',function(e){var b=e.target.closest('button[data-go]'); if(!b)return; open=(open+12+Number(b.getAttribute('data-go')))%12; render();});
+  $('strip-y').addEventListener('click',function(e){var b=e.target.closest('button[data-m]'); if(b)openMonth(+b.getAttribute('data-m'));});
+  $('strip-m').addEventListener('click',function(e){var b=e.target.closest('button[data-m]'); if(b){open=+b.getAttribute('data-m'); render();}});
+  $('todo-b').addEventListener('click',function(){ if(todoM>=0)openMonth(todoM); });
+  $('r-prof').addEventListener('click',function(){$('b-profil').click()});
+  $('r-year').addEventListener('click',function(){$('b-back').click()});
+  $('r-opt').addEventListener('click',function(){$('b-adv').click()});
+  $('r-opt2').addEventListener('click',function(){$('b-adv').click()});
+  $('r-plus').addEventListener('click',function(){$('b-plus').click()});
+  $('r-undo').addEventListener('click',function(){$('b-undo').click()});
+  $('r-send').addEventListener('click',function(){$('b-send').click()});
+  $('r-prev').addEventListener('click',function(){open=(open+11)%12; render();});
+  $('r-next').addEventListener('click',function(){open=(open+1)%12; render();});
+  $('r-val').addEventListener('click',function(){
+    var ks=monthKeys().filter(function(k){return !U.val[k]}); if(!ks.length)return;
+    pushHist(); ks.forEach(function(k){U.val[k]=1}); save(); render();
+    toast(pl(ks.length,'jour validé','jours validés')+' en '+MOIS[open]+'. « Annuler » le retire.');
+  });
+  /* Glisser à gauche ou à droite sur le mois pour en changer */
+  (function(){
+    var sw=null, pm=$('p-month');
+    pm.addEventListener('pointerdown',function(e){ if(e.pointerType==='mouse')return; sw={x:e.clientX,y:e.clientY,t:Date.now()}; },{passive:true});
+    pm.addEventListener('pointerup',function(e){
+      if(!sw)return; var dx=e.clientX-sw.x, dy=e.clientY-sw.y, dt=Date.now()-sw.t; sw=null;
+      if(drag||(press&&press.held))return;
+      if(Math.abs(dx)>70&&Math.abs(dy)<45&&dt<700&&!isWide()){ open=(open+(dx<0?1:11))%12; render(); }
+    });
+    pm.addEventListener('pointercancel',function(){sw=null});
+  })();
+  /* Pas de zoom au pincement ni au double appui */
+  ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
+  document.addEventListener('touchmove',function(e){ if(e.touches&&e.touches.length>1)e.preventDefault(); },{passive:false});
+  document.addEventListener('contextmenu',function(e){ if(e.target.closest&&e.target.closest('.grid,.strip,.rail'))e.preventDefault(); });
   $('year').addEventListener('click',function(e){var b=e.target.closest('button.mini'); if(b)openMonth(+b.getAttribute('data-m'));});
   $('periods').addEventListener('click',function(e){var b=e.target.closest('button.tr'); if(b)openMonth(+b.getAttribute('data-m'));});
   $('gain').addEventListener('click',function(e){
