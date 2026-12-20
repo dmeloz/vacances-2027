@@ -2,7 +2,31 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" id="vp" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>
+/* iPhone Duo plié : l'iPhone annonce 382 points de large, mais l'écran en fait environ 466.
+   La page se met à la vraie largeur pour aller sous la colonne de l'heure et de la batterie.
+   Essai, désactivable dans Profil. Rien ne change déplié ni sur les autres iPhone. */
+(function(){
+  var DEF='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', W=0;
+  function off(){try{return localStorage.getItem('vac27wide')==='0'}catch(e){return false}}
+  function vp(){return document.getElementById('vp')}
+  function reset(){W=0; document.documentElement.classList.remove('duowide'); vp().setAttribute('content',DEF);}
+  function check(){
+    if(off()){ if(W)reset(); return; }
+    var sw=Math.min(screen.width,screen.height), iw=window.innerWidth, ih=window.innerHeight;
+    if(W){ if(ih<iw||sw!==W||Math.abs(iw-W)>6){reset(); setTimeout(check,250);} return; }
+    var strip=sw-iw;
+    if(ih>iw&&iw>=360&&iw<=400&&strip>=50&&strip<=120){
+      W=sw; vp().setAttribute('content','width='+sw+', user-scalable=no, viewport-fit=cover');
+      var de=document.documentElement; de.classList.add('duowide'); de.style.setProperty('--strip',strip+'px');
+    }
+  }
+  check();
+  window.addEventListener('resize',function(){clearTimeout(window.__dwT); window.__dwT=setTimeout(check,120);});
+  window.__duowide=function(){return W};
+})();
+</script>
 <title>Vacances 2027</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -285,6 +309,15 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 .ri.pr .ic{background:var(--red);color:#fff;width:44px;height:44px;font-size:20px}
 .ri:disabled{opacity:.35}
 #r-prof .ic{background:var(--bg);font-size:15px;font-weight:600}
+/* Mode colonne iPhone (essai) : la barre passe sous la colonne de l'heure, le contenu reprend sa largeur. */
+html.duowide,html.duowide body{overflow-x:hidden}
+@media (max-width:599.98px) and (orientation:portrait){
+  html.duowide body.rm .rail{width:var(--strip,84px);padding-right:0;padding-top:164px}
+  html.duowide body.rm .app{padding-right:calc(var(--strip,84px) + 16px)}
+  html.duowide body.rm .bar-b{margin-right:calc(-1 * var(--strip,84px) - 16px);padding-right:calc(var(--strip,84px) + 16px)}
+  html.duowide body.rm #toast{right:calc(var(--strip,84px) + 8px)}
+  html.duowide .ri{width:100%}
+}
 /* Plié en portrait : l'iPhone garde sa colonne (heure, batterie) à droite de la page ; nos boutons commencent sous la batterie. */
 @media (max-width:599.98px) and (orientation:portrait){body.rm .rail{padding-top:164px}#r-prev,#r-next{display:none!important}body.rm .rail .rt{gap:0}}
 @media (max-width:599.98px) and (orientation:portrait) and (max-height:640px){body.rm .rail{padding-top:120px}.ri{min-height:48px}.ri .lb{font-size:10px}}
@@ -403,6 +436,9 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
     <p class="sec">Partager</p>
     <div class="row2"><button class="btn" type="button" id="b-ics">Ajouter à mon calendrier</button><button class="btn" type="button" id="b-copy">Copier le plan complet</button></div>
     <textarea id="copyout" readonly aria-label="Texte du plan à copier"></textarea>
+    <p class="sec">iPhone Duo</p>
+    <label class="field" style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:44px"><span>Utiliser la colonne de l'iPhone, plié (essai)</span><input type="checkbox" id="r-wide" style="width:24px;height:24px"></label>
+    <p class="status" id="r-wide-s"></p>
     <div class="row2"><button class="btn dg" type="button" id="b-clear">Vider le calendrier</button><button class="btn dg" type="button" id="r-del">Supprimer ce profil</button></div>
     <p class="status" id="status" role="status">Enregistré sur cet appareil</p>
     <p class="status">1 semaine = 6 jours, du lundi au samedi. Un férié vaudois dans une semaine de vacances n'est pas décompté : à faire confirmer par votre chef.</p>
@@ -986,6 +1022,12 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
     if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy)){open=(open+(dx<0?1:11))%12; render();}
   },{passive:true});
   $('mt').addEventListener('click',function(e){var b=e.target.closest('button[data-go]'); if(!b)return; open=(open+12+Number(b.getAttribute('data-go')))%12; render();});
+  (function(){
+    var cb=$('r-wide'); function st(){ var w=window.__duowide&&window.__duowide(); $('r-wide-s').textContent=w?'Actif : la page fait '+w+' points de large.':(cb.checked?'Activé, mais cet écran n\'a pas de colonne à utiliser.':'Désactivé.'); }
+    try{cb.checked=localStorage.getItem('vac27wide')!=='0'}catch(e){cb.checked=true}
+    cb.addEventListener('change',function(){ try{localStorage.setItem('vac27wide',cb.checked?'1':'0')}catch(e){} location.reload(); });
+    $('b-profil').addEventListener('click',st); st();
+  })();
   $('strip-y').addEventListener('click',function(e){var b=e.target.closest('button[data-m]'); if(b)openMonth(+b.getAttribute('data-m'));});
   $('strip-m').addEventListener('click',function(e){var b=e.target.closest('button[data-m]'); if(b){open=+b.getAttribute('data-m'); render();}});
   $('todo-b').addEventListener('click',function(){ if(todoM>=0)openMonth(todoM); });
