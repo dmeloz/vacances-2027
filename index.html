@@ -307,7 +307,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 .c.hold{box-shadow:inset 0 0 0 2px var(--red);border-radius:10px;background:color-mix(in srgb,var(--red) 7%,transparent)}
 /* Barre latérale */
 .rail{display:none}
-@media (max-width:599.98px){
+@media (max-width:599.98px),(orientation:landscape) and (max-height:480px){
   body.rm .rail{display:flex;position:fixed;top:0;right:0;bottom:0;z-index:20;width:calc(48px + env(safe-area-inset-right));padding:max(12px,env(safe-area-inset-top)) env(safe-area-inset-right) calc(10px + env(safe-area-inset-bottom)) 0;box-sizing:border-box;flex-direction:column;justify-content:space-between;background:var(--fill);overflow-y:auto;overscroll-behavior:contain}
   body.rm .app{padding-right:calc(60px + env(safe-area-inset-right))}
   body.rm #bar-in{display:none!important}
@@ -333,6 +333,15 @@ html.duowide,html.duowide body{overflow-x:hidden}
   html.duowide body.rm .bar-b{margin-right:calc(-1 * var(--strip,84px) - 16px);padding-right:calc(var(--strip,84px) + 16px)}
   html.duowide body.rm #toast{right:calc(var(--strip,84px) + 8px)}
   html.duowide .ri{width:100%}
+}
+/* Plié en paysage : la page couvre tout l'écran et l'iPhone réserve sa colonne à droite (zone sûre). La barre se met exactement dans cette colonne, sans gris en trop. */
+@media (orientation:landscape) and (max-height:480px){
+  body.rm .rail{width:max(56px,env(safe-area-inset-right));padding:max(10px,env(safe-area-inset-top)) 0 calc(8px + env(safe-area-inset-bottom)) 0;align-items:center}
+  body.rm .rail .rt,body.rm .rail .rb{width:100%}
+  body.rm .app{padding-right:calc(max(56px,env(safe-area-inset-right)) + 16px)}
+  body.rm .bar-b{margin-right:calc(-1 * max(56px,env(safe-area-inset-right)) - 16px);padding-right:calc(max(56px,env(safe-area-inset-right)) + 16px)}
+  body.rm #toast{right:calc(max(56px,env(safe-area-inset-right)) + 8px)}
+  .ri{width:100%}
 }
 /* Plié en portrait : l'iPhone garde sa colonne (heure, batterie) à droite de la page ; nos boutons commencent sous la batterie. */
 @media (max-width:599.98px) and (orientation:portrait){body.rm .rail{padding-top:164px}#r-prev,#r-next{display:none!important}body.rm .rail .rt{gap:0}}
