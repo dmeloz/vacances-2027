@@ -8,23 +8,26 @@
    La page se met à la vraie largeur pour aller sous la colonne de l'heure et de la batterie.
    Essai, désactivable dans Profil. Rien ne change déplié ni sur les autres iPhone. */
 (function(){
-  var DEF='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', W=0;
+  var DEF='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', W=0, S0=0;
   function off(){try{return localStorage.getItem('vac27wide')==='0'}catch(e){return false}}
   function vp(){return document.getElementById('vp')}
   function reset(){W=0; document.documentElement.classList.remove('duowide'); vp().setAttribute('content',DEF);}
   function check(){
     if(off()){ if(W)reset(); return; }
     var sw=Math.min(screen.width,screen.height), iw=window.innerWidth, ih=window.innerHeight;
-    if(W){ if(ih<iw||sw!==W||Math.abs(iw-W)>6){reset(); setTimeout(check,250);} return; }
-    var strip=sw-iw;
+    if(W){ if(ih<iw||sw!==S0||Math.abs(iw-W)>6){reset(); setTimeout(check,250);} return; }
+    var strip=sw-iw, ios=/iP(hone|od)/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
+    /* L'écran extérieur plié fait 382 points de large pour la page ; aucun autre iPhone n'a cette largeur. */
+    if(!(strip>=50&&strip<=120)&&ios&&iw>=380&&iw<=384)strip=84, sw=iw+84;
     if(ih>iw&&iw>=360&&iw<=400&&strip>=50&&strip<=120){
-      W=sw; vp().setAttribute('content','width='+sw+', user-scalable=no, viewport-fit=cover');
+      W=sw; S0=Math.min(screen.width,screen.height); vp().setAttribute('content','width='+sw+', user-scalable=no, viewport-fit=cover');
       var de=document.documentElement; de.classList.add('duowide'); de.style.setProperty('--strip',strip+'px');
     }
   }
   check();
   window.addEventListener('resize',function(){clearTimeout(window.__dwT); window.__dwT=setTimeout(check,120);});
   window.__duowide=function(){return W};
+  window.__dwInfo=function(){return 'écran '+screen.width+'×'+screen.height+', page '+window.innerWidth+'×'+window.innerHeight+', x'+(window.devicePixelRatio||1)};
 })();
 </script>
 <title>Vacances 2027</title>
@@ -1023,7 +1026,7 @@ html.duowide,html.duowide body{overflow-x:hidden}
   },{passive:true});
   $('mt').addEventListener('click',function(e){var b=e.target.closest('button[data-go]'); if(!b)return; open=(open+12+Number(b.getAttribute('data-go')))%12; render();});
   (function(){
-    var cb=$('r-wide'); function st(){ var w=window.__duowide&&window.__duowide(); $('r-wide-s').textContent=w?'Actif : la page fait '+w+' points de large.':(cb.checked?'Activé, mais cet écran n\'a pas de colonne à utiliser.':'Désactivé.'); }
+    var cb=$('r-wide'); function st(){ var w=window.__duowide&&window.__duowide(); $('r-wide-s').textContent=(w?'Actif : la page fait '+w+' points de large.':(cb.checked?'Activé, mais cet écran n\'a pas de colonne à utiliser.':'Désactivé.'))+' ('+(window.__dwInfo?window.__dwInfo():'')+')'; }
     try{cb.checked=localStorage.getItem('vac27wide')!=='0'}catch(e){cb.checked=true}
     cb.addEventListener('change',function(){ try{localStorage.setItem('vac27wide',cb.checked?'1':'0')}catch(e){} location.reload(); });
     $('b-profil').addEventListener('click',st); st();
