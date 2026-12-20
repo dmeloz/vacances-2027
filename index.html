@@ -245,7 +245,18 @@ body[data-pv] #b-send,body[data-pv] #b-allval,body[data-pv] .gain .val,body[data
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:599.98px){
   body[data-v="year"] #p-month, body[data-v="month"] #p-year{display:none}
+  /* Plié : trois pages courtes au lieu d'un long défilement. Accueil, Année (12 mois), Périodes. */
+  body[data-v="annee"] #p-month, body[data-v="periodes"] #p-month{display:none}
+  body[data-v="year"] #yblk, body[data-v="year"] #pblk{display:none}
+  body[data-v="annee"] #p-year>:not(#yblk){display:none}
+  body[data-v="periodes"] #p-year>:not(#pblk){display:none}
+  body[data-v="annee"] .ylab, body[data-v="periodes"] #pblk .sech .sec{font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin:6px 0 4px;text-transform:none}
+  #b-send{display:none!important}
 }
+/* Ouvert ou plié en paysage : le mois de droite suffit, pas de 12 mini-mois en plus à gauche. */
+@media (min-width:600px){ #yblk{display:none} }
+/* Onglet actif */
+.ri.tab.on .ic{background:var(--fill);color:var(--red)}
 @media (max-height:440px){h1{font-size:26px}.c{height:46px!important}.c .bar{top:27px!important}}
 @media (min-width:600px){
   .cols{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:start}
@@ -350,7 +361,7 @@ html.duowide,html.duowide body{overflow-x:hidden}
 /* Plié en portrait : l'iPhone garde sa colonne (heure, batterie) à droite de la page ; nos boutons commencent sous la batterie. */
 @media (max-width:599.98px) and (orientation:portrait){body.rm .rail{padding-top:164px}#r-prev,#r-next{display:none!important}body.rm .rail .rt{gap:0}}
 @media (max-width:599.98px) and (orientation:portrait) and (max-height:640px){body.rm .rail{padding-top:120px}.ri{min-height:48px}.ri .lb{font-size:10px}}
-@media (max-height:520px){#r-prev,#r-next{display:none!important}.ri{min-height:44px}.ri .lb{display:none}.ri .ic{width:36px;height:36px}.ri.pr .ic{width:40px;height:40px}}
+@media (max-height:520px){#r-prev,#r-next,#r-opt2{display:none!important}.ri{min-height:44px}.ri .lb{display:none}.ri .ic{width:36px;height:36px}.ri.pr .ic{width:40px;height:40px}}
 @media (max-width:599.98px){
   .c{height:56px}.c .bar{top:35px}
   body[data-v="month"] #strip-m{display:flex}
@@ -358,6 +369,8 @@ html.duowide,html.duowide body{overflow-x:hidden}
   #p-year>div:has(#periods){order:10}
 }
 #p-year{display:flex;flex-direction:column}
+/* Paysage étroit, sans colonne de l'iPhone dans la page : la caméra est hors de la page, pas besoin de lui laisser 90 pt en bas. */
+@media (max-width:599.98px) and (orientation:landscape) and (max-height:480px){body.rm .rail{padding-bottom:calc(8px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body data-v="year">
@@ -381,7 +394,7 @@ html.duowide,html.duowide body{overflow-x:hidden}
         <p class="note" id="draft" hidden>Proposition, à ajuster. Touchez un mois pour la modifier.</p>
         <div class="yblk" id="yblk"><p class="sec ylab">Les 12 mois</p><div class="year" id="year"></div>
         <div class="leg"><span><i class="v"></i>Vacances</span><span><i class="ok"></i>Validé</span><span><i class="c"></i>Fermé (férié, Noël)</span><span><s>7</s>Dimanche, fermé</span><span id="leg-b" hidden><i class="b"></i>Bloqué</span></div></div>
-        <div>
+        <div id="pblk">
           <div class="sech"><p class="sec">Périodes</p><button class="pill" id="b-allval" type="button" hidden>Tout valider</button></div>
           <div class="th"><span>Dates</span><span>Posés</span><span>Libres</span><span>Rendement</span></div>
           <div id="periods"></div>
@@ -406,7 +419,10 @@ html.duowide,html.duowide body{overflow-x:hidden}
     <nav class="rail" id="rail" aria-label="Actions">
       <div class="rt">
         <button type="button" class="ri" id="r-prof"><span class="ic" id="r-prof-i">M</span><span class="lb">Profil</span></button>
-        <button type="button" class="ri" id="r-year"><span class="ic">‹</span><span class="lb">Année</span></button>
+        <button type="button" class="ri tab" id="r-home" data-tab="year"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z"/></svg></span><span class="lb">Accueil</span></button>
+        <button type="button" class="ri tab" id="r-ann" data-tab="annee"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><span class="lb">Année</span></button>
+        <button type="button" class="ri tab" id="r-per" data-tab="periodes"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg></span><span class="lb">Périodes</span></button>
+        <button type="button" class="ri" id="r-year" hidden><span class="ic">‹</span><span class="lb">Retour</span></button>
         <i class="rs"></i>
         <button type="button" class="ri pr" id="r-opt"><span class="ic">✦</span><span class="lb">Optimal</span></button>
         <button type="button" class="ri pr" id="r-val"><span class="ic">✓</span><span class="lb">Valider</span></button>
@@ -984,7 +1000,9 @@ html.duowide,html.duowide body{overflow-x:hidden}
   function railView(){
     var mv=view==='month'&&!isWide(), showM=mv||isWide(), n=Object.keys(sel).length, mk=showM?monthKeys():[], todoV=mk.filter(function(k){return !U.val[k]}).length;
     document.body.classList.add('rm');
-    $('r-prof').hidden=mv; $('r-year').hidden=!mv;
+    var wide=isWide(), act=view==='month'?'annee':view;
+    $('r-prof').hidden=!wide; $('r-year').hidden=true;
+    [].forEach.call(document.querySelectorAll('.ri.tab'),function(b){ b.hidden=wide; var on=b.getAttribute('data-tab')===act; b.classList.toggle('on',on); if(on)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
     $('r-prof-i').textContent=(U.name||'?').trim().charAt(0).toUpperCase()||'?';
     $('r-prof').setAttribute('aria-label','Profil de '+U.name);
     $('r-opt').hidden=showM&&todoV>0; $('r-opt2').hidden=!$('r-opt').hidden;
@@ -1052,6 +1070,13 @@ html.duowide,html.duowide body{overflow-x:hidden}
   $('strip-m').addEventListener('click',function(e){var b=e.target.closest('button[data-m]'); if(b){open=+b.getAttribute('data-m'); render();}});
   $('todo-b').addEventListener('click',function(){ if(todoM>=0)openMonth(todoM); });
   $('r-prof').addEventListener('click',function(){$('b-profil').click()});
+  /* Onglets de la barre (plié) : Accueil vide l'historique, Année et Périodes s'empilent pour que le retour ramène où on était. */
+  function tab(v){
+    if(v==='year'){ if(curV==='v-main'&&view==='year'){try{window.scrollTo(0,0)}catch(e){} return;} home('year'); render(); return; }
+    if(curV==='v-main'&&view===v){try{window.scrollTo(0,0)}catch(e){} return;}
+    show('v-main'); setView(v); render(); mark(); try{window.scrollTo(0,0)}catch(e){}
+  }
+  [].forEach.call(document.querySelectorAll('.ri.tab'),function(b){b.addEventListener('click',function(){tab(b.getAttribute('data-tab'))})});
   $('r-year').addEventListener('click',function(){$('b-back').click()});
   $('r-opt').addEventListener('click',function(){$('b-adv').click()});
   $('r-opt2').addEventListener('click',function(){$('b-adv').click()});
