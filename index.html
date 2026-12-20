@@ -269,19 +269,19 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 /* Barre latérale */
 .rail{display:none}
 @media (max-width:599.98px),(orientation:landscape) and (min-width:600px){
-  body.rm .rail{display:flex;position:fixed;top:0;right:0;bottom:0;z-index:20;width:calc(64px + env(safe-area-inset-right));padding:max(12px,env(safe-area-inset-top)) env(safe-area-inset-right) calc(10px + env(safe-area-inset-bottom)) 0;box-sizing:border-box;flex-direction:column;justify-content:space-between;background:var(--fill);overflow-y:auto;overscroll-behavior:contain}
-  body.rm .app{padding-right:calc(76px + env(safe-area-inset-right))}
+  body.rm .rail{display:flex;position:fixed;top:0;right:0;bottom:0;z-index:20;width:calc(48px + env(safe-area-inset-right));padding:max(12px,env(safe-area-inset-top)) env(safe-area-inset-right) calc(10px + env(safe-area-inset-bottom)) 0;box-sizing:border-box;flex-direction:column;justify-content:space-between;background:var(--fill);overflow-y:auto;overscroll-behavior:contain}
+  body.rm .app{padding-right:calc(60px + env(safe-area-inset-right))}
   body.rm #bar-in{display:none!important}
-  body.rm .bar-b{margin-right:-76px;padding-right:76px}
-  body.rm #toast{right:84px}
+  body.rm .bar-b{margin-right:-60px;padding-right:60px}
+  body.rm #toast{right:68px}
   body.rm #b-back,body.rm .mt>div{display:none}
 }
 .rail .rt,.rail .rb{display:flex;flex-direction:column;align-items:center;gap:2px}
-.rail .rs{display:block;width:32px;height:1px;background:var(--line);margin:4px 0}
-.ri{border:0;background:transparent;color:var(--ink);width:60px;min-height:52px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}
+.rail .rs{display:block;width:28px;height:1px;background:var(--line);margin:4px 0}
+.ri{border:0;background:transparent;color:var(--ink);width:48px;min-height:52px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}
 .ri[hidden]{display:none}
 .ri .ic{width:40px;height:40px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1}
-.ri .lb{font-size:11px;font-weight:500;line-height:12px;text-align:center}
+.ri .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ri.pr .ic{background:var(--red);color:#fff;width:44px;height:44px;font-size:20px}
 .ri:disabled{opacity:.35}
 #r-prof .ic{background:var(--bg);font-size:15px;font-weight:600}
