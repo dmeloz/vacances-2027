@@ -307,7 +307,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 .c.hold{box-shadow:inset 0 0 0 2px var(--red);border-radius:10px;background:color-mix(in srgb,var(--red) 7%,transparent)}
 /* Barre latérale */
 .rail{display:none}
-@media (max-width:599.98px),(orientation:landscape) and (min-width:600px){
+@media (max-width:599.98px){
   body.rm .rail{display:flex;position:fixed;top:0;right:0;bottom:0;z-index:20;width:calc(48px + env(safe-area-inset-right));padding:max(12px,env(safe-area-inset-top)) env(safe-area-inset-right) calc(10px + env(safe-area-inset-bottom)) 0;box-sizing:border-box;flex-direction:column;justify-content:space-between;background:var(--fill);overflow-y:auto;overscroll-behavior:contain}
   body.rm .app{padding-right:calc(60px + env(safe-area-inset-right))}
   body.rm #bar-in{display:none!important}
