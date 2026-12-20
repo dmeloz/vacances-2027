@@ -8,26 +8,36 @@
    La page se met à la vraie largeur pour aller sous la colonne de l'heure et de la batterie.
    Essai, désactivable dans Profil. Rien ne change déplié ni sur les autres iPhone. */
 (function(){
-  var DEF='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', W=0, S0=0;
+  var DEF='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', W=0, S0=0, MODE='';
   function off(){try{return localStorage.getItem('vac27wide')==='0'}catch(e){return false}}
   function vp(){return document.getElementById('vp')}
-  function reset(){W=0; document.documentElement.classList.remove('duowide'); vp().setAttribute('content',DEF);}
+  function de(){return document.documentElement}
+  function reset(){W=0; MODE=''; de().classList.remove('duowide'); vp().setAttribute('content',DEF);}
   function check(){
-    if(off()){ if(W)reset(); return; }
     var sw=Math.min(screen.width,screen.height), iw=window.innerWidth, ih=window.innerHeight;
-    if(W){ if(ih<iw||sw!==S0||Math.abs(iw-W)>6){reset(); setTimeout(check,250);} return; }
-    var strip=sw-iw, ios=/iP(hone|od)/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
-    /* L'écran extérieur plié fait 382 points de large pour la page ; aucun autre iPhone n'a cette largeur. */
-    if(!(strip>=50&&strip<=120)&&ios&&iw>=380&&iw<=384)strip=84, sw=iw+84;
-    if(ih>iw&&iw>=360&&iw<=400&&strip>=50&&strip<=120){
-      W=sw; S0=Math.min(screen.width,screen.height); vp().setAttribute('content','width='+sw+', user-scalable=no, viewport-fit=cover');
-      var de=document.documentElement; de.classList.add('duowide'); de.style.setProperty('--strip',strip+'px');
+    if(W){ if(ih<iw||sw!==S0){reset(); setTimeout(check,250);} return; }
+    var ios=/iP(hone|od)/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
+    var sc=(window.visualViewport&&window.visualViewport.scale)||1, viewW=Math.round(iw*sc), strip=0;
+    /* Cas 1 (app sur l'écran d'accueil) : l'iPhone annonce 466 points mais n'en montre que 382 ; la page est rapetissée. */
+    if(ios&&ih>iw&&iw-viewW>=50&&iw-viewW<=120){ strip=iw-viewW; W=iw; MODE='shrink'; }
+    /* Cas 2 (Safari) : la page reçoit 382 points, l'écran en fait 466. */
+    else if(ih>iw&&iw>=360&&iw<=400&&sw-iw>=50&&sw-iw<=120){ strip=sw-iw; W=sw; MODE='narrow'; }
+    else if(ios&&ih>iw&&iw>=380&&iw<=384){ strip=84; W=iw+84; MODE='narrow'; }
+    if(!W)return;
+    S0=sw;
+    if(off()){
+      /* Sans l'essai : on rend à la page sa vraie taille, sans la rapetisser. */
+      if(MODE==='shrink')vp().setAttribute('content','width='+viewW+', initial-scale=1, maximum-scale=1, user-scalable=no');
+      de().style.setProperty('--strip','0px'); return;
     }
+    vp().setAttribute('content',MODE==='shrink'?'width='+W+', initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover':'width='+W+', user-scalable=no, viewport-fit=cover');
+    de().classList.add('duowide'); de().style.setProperty('--strip',strip+'px');
   }
   check();
-  window.addEventListener('resize',function(){clearTimeout(window.__dwT); window.__dwT=setTimeout(check,120);});
-  window.__duowide=function(){return W};
-  window.__dwInfo=function(){return 'écran '+screen.width+'×'+screen.height+', page '+window.innerWidth+'×'+window.innerHeight+', x'+(window.devicePixelRatio||1)};
+  window.addEventListener('load',function(){ if(!W)check(); });
+  window.addEventListener('resize',function(){clearTimeout(window.__dwT); window.__dwT=setTimeout(check,150);});
+  window.__duowide=function(){return off()?0:W};
+  window.__dwInfo=function(){var v=window.visualViewport; return 'écran '+screen.width+'×'+screen.height+', page '+window.innerWidth+'×'+window.innerHeight+', zoom '+(v?v.scale.toFixed(2):'?')+', x'+(window.devicePixelRatio||1)+(MODE?', mode '+MODE:'')};
 })();
 </script>
 <title>Vacances 2027</title>
