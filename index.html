@@ -308,7 +308,12 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
   body.rm #b-back,body.rm .mt>div{display:none}
 }
 .rail .rt,.rail .rb{display:flex;flex-direction:column;align-items:center;gap:2px}
-.rail .rs{display:block;width:28px;height:1px;background:var(--line);margin:4px 0}
+.rail .rs{display:block;width:28px;height:0;margin:6px 0}
+/* Barre transparente : rond gris sous le doigt pendant l'appui, comme une app native. */
+.ri{-webkit-tap-highlight-color:transparent}
+.ri .ic{transition:background-color .12s,transform .12s}
+.ri:not(:disabled):active .ic{background:var(--fill);transform:scale(.94)}
+.ri.pr:not(:disabled):active .ic{background:var(--red);filter:brightness(.88)}
 .ri{border:0;background:transparent;color:var(--ink);width:48px;min-height:52px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}
 .ri[hidden]{display:none}
 .ri .ic{width:40px;height:40px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1}
