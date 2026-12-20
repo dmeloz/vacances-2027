@@ -6,10 +6,9 @@
 <script>
 /* iPhone Duo plié : l'iPhone annonce 382 points de large, mais l'écran en fait environ 466.
    La page se met à la vraie largeur pour aller sous la colonne de l'heure et de la batterie.
-   Essai, désactivable dans Profil. Rien ne change déplié ni sur les autres iPhone. */
+   Rien ne change déplié ni sur les autres iPhone. */
 (function(){
   var DEF='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', W=0, S0=0, MODE='';
-  function off(){try{return localStorage.getItem('vac27wide')==='0'}catch(e){return false}}
   function vp(){return document.getElementById('vp')}
   function de(){return document.documentElement}
   function reset(){W=0; MODE=''; de().classList.remove('duowide'); vp().setAttribute('content',DEF);}
@@ -27,19 +26,12 @@
     else if(ios&&ih>iw&&iw>=380&&iw<=384){ strip=84; W=iw+84; MODE='narrow'; }
     if(!W)return;
     S0=sw;
-    if(off()){
-      /* Sans l'essai : on rend à la page sa vraie taille, sans la rapetisser. */
-      if(MODE==='shrink')vp().setAttribute('content','width='+viewW+', initial-scale=1, maximum-scale=1, user-scalable=no');
-      de().style.setProperty('--strip','0px'); return;
-    }
     vp().setAttribute('content',MODE==='shrink'?'width='+W+', initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover':'width='+W+', user-scalable=no, viewport-fit=cover');
     de().classList.add('duowide'); de().style.setProperty('--strip',strip+'px');
   }
   check();
   window.addEventListener('load',function(){ if(!W)check(); });
   window.addEventListener('resize',function(){clearTimeout(window.__dwT); window.__dwT=setTimeout(check,150);});
-  window.__duowide=function(){return off()?0:W};
-  window.__dwInfo=function(){var v=window.visualViewport; return 'écran '+screen.width+'×'+screen.height+', page '+window.innerWidth+'×'+window.innerHeight+', zoom '+(v?v.scale.toFixed(2):'?')+', x'+(window.devicePixelRatio||1)+(MODE?', mode '+MODE:'')};
 })();
 </script>
 <title>Vacances 2027</title>
@@ -468,9 +460,6 @@ html.duowide,html.duowide body{overflow-x:hidden}
     <p class="sec">Partager</p>
     <div class="row2"><button class="btn" type="button" id="b-ics">Ajouter à mon calendrier</button><button class="btn" type="button" id="b-copy">Copier le plan complet</button></div>
     <textarea id="copyout" readonly aria-label="Texte du plan à copier"></textarea>
-    <p class="sec">iPhone Duo</p>
-    <label class="field" style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:44px"><span>Utiliser la colonne de l'iPhone, plié (essai)</span><input type="checkbox" id="r-wide" style="width:24px;height:24px"></label>
-    <p class="status" id="r-wide-s"></p>
     <div class="row2"><button class="btn dg" type="button" id="b-clear">Vider le calendrier</button><button class="btn dg" type="button" id="r-del">Supprimer ce profil</button></div>
     <p class="status" id="status" role="status">Enregistré sur cet appareil</p>
     <p class="status">1 semaine = 6 jours, du lundi au samedi. Un férié vaudois dans une semaine de vacances n'est pas décompté : à faire confirmer par votre chef.</p>
@@ -1054,12 +1043,6 @@ html.duowide,html.duowide body{overflow-x:hidden}
     if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy)){open=(open+(dx<0?1:11))%12; render();}
   },{passive:true});
   $('mt').addEventListener('click',function(e){var b=e.target.closest('button[data-go]'); if(!b)return; open=(open+12+Number(b.getAttribute('data-go')))%12; render();});
-  (function(){
-    var cb=$('r-wide'); function st(){ var w=window.__duowide&&window.__duowide(); $('r-wide-s').textContent=(w?'Actif : la page fait '+w+' points de large.':(cb.checked?'Activé, mais cet écran n\'a pas de colonne à utiliser.':'Désactivé.'))+' ('+(window.__dwInfo?window.__dwInfo():'')+')'; }
-    try{cb.checked=localStorage.getItem('vac27wide')!=='0'}catch(e){cb.checked=true}
-    cb.addEventListener('change',function(){ try{localStorage.setItem('vac27wide',cb.checked?'1':'0')}catch(e){} location.reload(); });
-    $('b-profil').addEventListener('click',st); st();
-  })();
   $('strip-y').addEventListener('click',function(e){var b=e.target.closest('button[data-m]'); if(b)openMonth(+b.getAttribute('data-m'));});
   $('strip-m').addEventListener('click',function(e){var b=e.target.closest('button[data-m]'); if(b){open=+b.getAttribute('data-m'); render();}});
   $('todo-b').addEventListener('click',function(){ if(todoM>=0)openMonth(todoM); });
@@ -1446,7 +1429,7 @@ html.duowide,html.duowide body{overflow-x:hidden}
   data=load(); U=data.users[data.cur]; sel=U.sel;
   try{history.replaceState({v:'v-main',w:'year',d:0},'')}catch(e){}
   setView('year'); render(); connect();
-  try{localStorage.removeItem('vac27pin')}catch(e){}
+  try{localStorage.removeItem('vac27pin');localStorage.removeItem('vac27wide')}catch(e){}
   /* Repère de quel côté l'iPhone réserve sa colonne en paysage (côté caméra) */
   (function(){
     var pr=document.createElement('div'); pr.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)'; document.body.appendChild(pr);
