@@ -343,6 +343,13 @@ html.duowide,html.duowide body{overflow-x:hidden}
   body.rm #toast{right:calc(max(56px,env(safe-area-inset-right)) + 8px)}
   .ri{width:100%}
 }
+/* Plié en paysage, côté caméra à gauche : la barre va dans la colonne de gauche réservée par l'iPhone, sous la caméra, et la droite est libérée. */
+@media (orientation:landscape) and (max-height:480px){
+  html.rail-left body.rm .rail{left:0;right:auto;width:max(56px,env(safe-area-inset-left));padding:72px 0 calc(8px + env(safe-area-inset-bottom)) 0}
+  html.rail-left body.rm .app{padding-left:calc(max(56px,env(safe-area-inset-left)) + 16px);padding-right:max(20px,env(safe-area-inset-right))}
+  html.rail-left body.rm .bar-b{margin-left:calc(-1 * max(56px,env(safe-area-inset-left)) - 16px);padding-left:calc(max(56px,env(safe-area-inset-left)) + 16px);margin-right:-20px;padding-right:20px}
+  html.rail-left body.rm #toast{right:auto;left:calc(max(56px,env(safe-area-inset-left)) + 8px)}
+}
 /* Plié en portrait : l'iPhone garde sa colonne (heure, batterie) à droite de la page ; nos boutons commencent sous la batterie. */
 @media (max-width:599.98px) and (orientation:portrait){body.rm .rail{padding-top:164px}#r-prev,#r-next{display:none!important}body.rm .rail .rt{gap:0}}
 @media (max-width:599.98px) and (orientation:portrait) and (max-height:640px){body.rm .rail{padding-top:120px}.ri{min-height:48px}.ri .lb{font-size:10px}}
@@ -1440,6 +1447,13 @@ html.duowide,html.duowide body{overflow-x:hidden}
   try{history.replaceState({v:'v-main',w:'year',d:0},'')}catch(e){}
   setView('year'); render(); connect();
   try{localStorage.removeItem('vac27pin')}catch(e){}
+  /* Repère de quel côté l'iPhone réserve sa colonne en paysage (côté caméra) */
+  (function(){
+    var pr=document.createElement('div'); pr.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)'; document.body.appendChild(pr);
+    function side(){ var cs=getComputedStyle(pr), l=parseFloat(cs.paddingLeft)||0, r=parseFloat(cs.paddingRight)||0;
+      document.documentElement.classList.toggle('rail-left', innerWidth>innerHeight&&l>r+10); }
+    side(); addEventListener('resize',function(){setTimeout(side,120)}); addEventListener('orientationchange',function(){setTimeout(side,300)});
+  })();
   if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').then(null,function(){})}catch(e){}}
 })();
 </script>
