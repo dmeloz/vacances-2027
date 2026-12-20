@@ -334,9 +334,9 @@ html.duowide,html.duowide body{overflow-x:hidden}
   html.duowide body.rm #toast{right:calc(var(--strip,84px) + 8px)}
   html.duowide .ri{width:100%}
 }
-/* Plié en paysage : la page couvre tout l'écran et l'iPhone réserve sa colonne à droite (zone sûre). La barre se met exactement dans cette colonne, sans gris en trop. */
+/* Plié en paysage : la page couvre tout l'écran et l'iPhone réserve sa colonne à droite (zone sûre). La barre se met exactement dans cette colonne, sans gris en trop. Dans ce sens, la caméra est en bas de la colonne : 72 px libres en bas. */
 @media (orientation:landscape) and (max-height:480px){
-  body.rm .rail{width:max(56px,env(safe-area-inset-right));padding:max(10px,env(safe-area-inset-top)) 0 calc(8px + env(safe-area-inset-bottom)) 0;align-items:center}
+  body.rm .rail{width:max(56px,env(safe-area-inset-right));padding:max(10px,env(safe-area-inset-top)) 0 max(72px,calc(8px + env(safe-area-inset-bottom))) 0;align-items:center}
   body.rm .rail .rt,body.rm .rail .rb{width:100%}
   body.rm .app{padding-right:calc(max(56px,env(safe-area-inset-right)) + 16px)}
   body.rm .bar-b{margin-right:calc(-1 * max(56px,env(safe-area-inset-right)) - 16px);padding-right:calc(max(56px,env(safe-area-inset-right)) + 16px)}
